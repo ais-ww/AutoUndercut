@@ -33,11 +33,10 @@ internal sealed unsafe class MarketGame : IMarketGame, IDisposable
     private readonly MarketbuddyLink marketbuddy;
 
     private readonly List<Listing> listings = [];
-    private readonly HashSet<int> finishedRequests = [];
+    private readonly AnswerFilter answers = new();
     private bool searching;
     private bool answered;
     private bool complete;
-    private int requestId;
 
     public MarketGame(IGameGui gui, IDataManager data, IMarketBoard marketBoard, Configuration configuration, AutoRetainerLink autoRetainer,
         MarketbuddyLink marketbuddy)
@@ -257,8 +256,7 @@ internal sealed unsafe class MarketGame : IMarketGame, IDisposable
     public void CloseSearch()
     {
         searching = false;
-        if (answered)
-            finishedRequests.Add(requestId);
+        answers.Close();
 
         var results = gui.GetAddonByName("ItemSearchResult");
         if (!results.IsNull)
@@ -302,7 +300,7 @@ internal sealed unsafe class MarketGame : IMarketGame, IDisposable
 
     private void OnOfferings(IMarketBoardCurrentOfferings offerings)
     {
-        if (!searching || finishedRequests.Contains(offerings.RequestId))
+        if (!searching)
             return;
 
         var batch = offerings.ItemListings;
@@ -312,7 +310,9 @@ internal sealed unsafe class MarketGame : IMarketGame, IDisposable
         if (batch.Count > 0 && info != null && batch[0].ItemId != info->SearchItemId)
             return;
 
-        requestId = offerings.RequestId;
+        if (!answers.Accept(offerings.RequestId))
+            return;
+
         answered = true;
         complete = batch.Count < ListingsPerBatch;
         listings.AddRange(batch.Select(l => new Listing(l.PricePerUnit, l.IsHq, l.RetainerId)));

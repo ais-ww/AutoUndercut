@@ -47,6 +47,25 @@ Check("delay moves in steps of 100 ms", odd.DelayMs == 3200);
 Check("chat log is off by default", !new UndercutSettings().LogToChat);
 
 {
+    var answers = new AnswerFilter();
+    var all = true;
+    // The game's numbers start over, here every 256 searches.
+    for (var search = 0; search < 1000; search++)
+    {
+        all &= answers.Accept(search % 256) && answers.Accept(search % 256);
+        answers.Close();
+    }
+
+    Check("answers are still heard after the request numbers start over", all);
+    answers.Accept(5);
+    answers.Close();
+    Check("a late answer to the previous search is ignored", !answers.Accept(5) && answers.Accept(6));
+    answers.Close();
+    answers.Close();
+    Check("closing twice keeps the last number", !answers.Accept(6));
+}
+
+{
     int Snapped(int minutes)
     {
         var s = new UndercutSettings { AutoRunMinutes = minutes };
