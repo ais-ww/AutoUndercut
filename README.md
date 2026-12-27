@@ -11,5 +11,5 @@ Compatible with AutoRetainer by PunishXIV.
 ## Repository
 
 ```
-https://raw.githubusercontent.com/ais-ww/AutoUndercut/main/repo.json
+https://raw.githubusercontent.com/ais-ww/MainRepo/main/repo.json
 ```
