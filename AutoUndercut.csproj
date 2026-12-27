@@ -1,0 +1,17 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.3.2.0</Version>
+    <Description>Reprices your retainer market listings with one click.</Description>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The tests are a separate project. -->
+    <Compile Remove="tests/**" />
+  </ItemGroup>
+  <!-- Shown next to the plugin in Dalamud's installer. -->
+  <ItemGroup>
+    <None Include="images\icon.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
