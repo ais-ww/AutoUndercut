@@ -13,10 +13,8 @@ using LuminaAddon = Lumina.Excel.Sheets.Addon;
 
 namespace AutoUndercut.Game;
 
-/// <summary>Talks to the game's windows and listens for market board answers.</summary>
 internal sealed unsafe class MarketGame : IMarketGame, IDisposable
 {
-    // Row of the "Adjust Price" menu text, in whatever language the client uses.
     private const uint AdjustPriceTextRow = 959;
     private static readonly uint[] NoItemsFoundTextRows = [1959, 1978];
     private static readonly uint[] PleaseWaitTextRows = [1997, 1998];
@@ -80,7 +78,6 @@ internal sealed unsafe class MarketGame : IMarketGame, IDisposable
         if (window == null)
             return retainers;
 
-        // Each retainer takes ten values starting at 3: the name first, "is active" ninth.
         for (var i = 0; i < RetainerSlots; i++)
         {
             var name = 3 + (i * 10);
@@ -96,7 +93,6 @@ internal sealed unsafe class MarketGame : IMarketGame, IDisposable
         return retainers;
     }
 
-    /// <summary>Your retainers' names. Empty until a summoning bell has been used since login.</summary>
     public IReadOnlyList<string> RetainerNames()
     {
         var names = new List<string>();
@@ -125,7 +121,6 @@ internal sealed unsafe class MarketGame : IMarketGame, IDisposable
                 changed |= configuration.OwnRetainers.Add(retainer->RetainerId);
         }
 
-        // Remembered between sessions, so retainers of your other characters count too.
         if (changed)
             configuration.Save();
 
@@ -199,7 +194,6 @@ internal sealed unsafe class MarketGame : IMarketGame, IDisposable
 
         var wanted = data.GetExcelSheet<LuminaAddon>().GetRow(AdjustPriceTextRow).Text.ExtractText();
 
-        // Value 0 is the number of entries; their texts start at value 8.
         var entries = menu->AtkValuesCount > 0 ? (int)menu->AtkValues[0].UInt : 0;
         for (var i = 0; i < entries && 8 + i < menu->AtkValuesCount; i++)
         {
@@ -241,7 +235,6 @@ internal sealed unsafe class MarketGame : IMarketGame, IDisposable
     public bool NothingListed => ResultsShow(NoItemsFoundTextRows);
     public bool SearchRefused => ResultsShow(PleaseWaitTextRows);
 
-    // The message line of the results window, compared in whatever language the client uses.
     private bool ResultsShow(uint[] textRows)
     {
         var window = (AddonItemSearchResult*)Ready("ItemSearchResult");
@@ -305,7 +298,6 @@ internal sealed unsafe class MarketGame : IMarketGame, IDisposable
 
         var batch = offerings.ItemListings;
 
-        // A late answer about another item must never set this item's price.
         var info = InfoProxyItemSearch.Instance();
         if (batch.Count > 0 && info != null && batch[0].ItemId != info->SearchItemId)
             return;

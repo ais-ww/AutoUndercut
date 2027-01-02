@@ -3,10 +3,6 @@ using Dalamud.Plugin.Ipc.Exceptions;
 
 namespace AutoUndercut.Game;
 
-/// <summary>
-/// Marketbuddy opens searches and fills in prices by itself, on the same windows. It offers a
-/// lock for other plugins. Harmless when Marketbuddy is not installed.
-/// </summary>
 internal sealed class MarketbuddyLink(IDalamudPluginInterface pluginInterface)
 {
     private const string Owner = "AutoUndercut";
@@ -20,7 +16,6 @@ internal sealed class MarketbuddyLink(IDalamudPluginInterface pluginInterface)
         }
         catch (IpcError)
         {
-            // Not installed or not loaded: nothing to pause.
         }
     }
 }

@@ -49,7 +49,6 @@ Check("chat log is off by default", !new UndercutSettings().LogToChat);
 {
     var answers = new AnswerFilter();
     var all = true;
-    // The game's numbers start over, here every 256 searches.
     for (var search = 0; search < 1000; search++)
     {
         all &= answers.Accept(search % 256) && answers.Accept(search % 256);
@@ -246,7 +245,6 @@ Check("chat log is off by default", !new UndercutSettings().LogToChat);
 Console.WriteLine(failures == 0 ? "All passed." : $"{failures} failed.");
 return failures;
 
-/// <summary>A pretend game with one retainer selling two items at 5000 gil.</summary>
 internal sealed class FakeGame(Listing[] market) : IMarketGame
 {
     private enum Screen { RetainerList, RetainerMenu, SellList, ItemMenu, PriceWindow }
@@ -260,7 +258,6 @@ internal sealed class FakeGame(Listing[] market) : IMarketGame
     public int WrongMenus { get; set; }
     public bool SameItem { get; set; }
 
-    /// <summary>Pretend Marketbuddy: a search window opens together with the price window.</summary>
     public bool SearchWindowOpen { get; private set; }
     private int listing;
     public List<long> Confirmed { get; } = [];
@@ -268,7 +265,6 @@ internal sealed class FakeGame(Listing[] market) : IMarketGame
     public List<string> Messages { get; } = [];
     public List<string> Announcements { get; } = [];
 
-    /// <summary>Pretend AutoRetainer: works during these moments.</summary>
     public (long From, long To) AutoRetainerWorks { get; set; } = (-1, -1);
     public bool Held { get; private set; }
     public List<long> OpenedAt { get; } = [];

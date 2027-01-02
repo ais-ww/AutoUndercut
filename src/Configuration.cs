@@ -13,7 +13,6 @@ public sealed class Configuration : IPluginConfiguration
     public UndercutSettings Settings { get; set; } = new();
     public HashSet<ulong> OwnRetainers { get; set; } = [];
 
-    /// <summary>Last seen retainer names, so Settings can list them away from a bell.</summary>
     public List<string> KnownRetainers { get; set; } = [];
 
     public static Configuration Load(IDalamudPluginInterface pluginInterface)

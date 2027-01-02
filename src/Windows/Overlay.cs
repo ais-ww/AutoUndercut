@@ -10,14 +10,11 @@ using AutoUndercut.Core;
 
 namespace AutoUndercut.Windows;
 
-/// <summary>The buttons attached to the retainer windows.</summary>
 internal sealed unsafe class Overlay(IGameGui gui, Func<bool> isRunning, Action<RunScope> start, Action stop, Action openSettings,
     Func<long?> autoRunIn, Action stopAutoRun)
 {
     public void Draw()
     {
-        // While running, the windows change all the time: keep Stop on screen.
-        // The list of items for sale has a wider invisible margin above it, hence the drop.
         if (!DrawAbove("RetainerSellList", RunScope.OpenSellList, drop: 4)
             && !DrawAbove("RetainerList", RunScope.AllRetainers, drop: 0)
             && isRunning())
@@ -28,14 +25,12 @@ internal sealed unsafe class Overlay(IGameGui gui, Func<bool> isRunning, Action<
         }
     }
 
-    // Anchored to the window's top-right corner, mirroring AutoRetainer's bar on the left.
     private bool DrawAbove(string addonName, RunScope scope, float drop)
     {
         var addon = Visible(addonName);
         if (addon == null)
             return false;
 
-        // The visible frame ends 3 game units inside the window's bounds.
         var right = addon->X + addon->GetScaledWidth(true) - (3 * addon->Scale);
         var bottom = Math.Max(addon->Y + (drop * addon->Scale), ImGui.GetFrameHeightWithSpacing() * 2);
         Place(new Vector2(right, bottom), new Vector2(1, 1));
@@ -82,7 +77,6 @@ internal sealed unsafe class Overlay(IGameGui gui, Func<bool> isRunning, Action<
             }
 
             ImGui.SameLine();
-            // A gear, like the one on AutoRetainer's bar.
             if (ImGuiComponents.IconButton(FontAwesomeIcon.Cog))
                 openSettings();
             if (ImGui.IsItemHovered())

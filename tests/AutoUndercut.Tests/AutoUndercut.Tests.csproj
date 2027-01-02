@@ -6,7 +6,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
-  <!-- Only the game-independent code, so the tests run without the game. -->
   <ItemGroup>
     <Compile Include="..\..\src\Core\*.cs" />
   </ItemGroup>

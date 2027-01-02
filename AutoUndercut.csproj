@@ -6,10 +6,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- The tests are a separate project. -->
     <Compile Remove="tests/**" />
   </ItemGroup>
-  <!-- Shown next to the plugin in Dalamud's installer. -->
   <ItemGroup>
     <None Include="images\icon.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

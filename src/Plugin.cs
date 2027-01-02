@@ -64,7 +64,6 @@ public sealed class Plugin : IDalamudPlugin
 
     public void Dispose()
     {
-        // Ends a run in progress, which also releases AutoRetainer.
         run?.Stop();
         framework.Update -= OnUpdate;
         pluginInterface.UiBuilder.Draw -= Draw;
@@ -84,7 +83,6 @@ public sealed class Plugin : IDalamudPlugin
         run = new UndercutRun(game, configuration.Settings, scope, () => Environment.TickCount64, Detail, Announce);
     }
 
-    // Stop means stop: no automatic run follows either.
     private void Stop()
     {
         run?.Stop();
@@ -111,7 +109,6 @@ public sealed class Plugin : IDalamudPlugin
             autoRun.RunCompleted(Environment.TickCount64);
     }
 
-    // Item by item: always in the plugin log (/xllog), in chat only when asked for.
     private void Detail(string message)
     {
         log.Information($"[Auto Undercut] {message}");

@@ -4,10 +4,6 @@ using Dalamud.Plugin.Ipc.Exceptions;
 
 namespace AutoUndercut.Game;
 
-/// <summary>
-/// AutoRetainer works on the same windows, so the two take turns. Every call is harmless
-/// when AutoRetainer is not installed.
-/// </summary>
 internal sealed class AutoRetainerLink(IDalamudPluginInterface pluginInterface)
 {
     private readonly ICallGateSubscriber<bool> isBusy =
@@ -28,7 +24,6 @@ internal sealed class AutoRetainerLink(IDalamudPluginInterface pluginInterface)
     public bool Busy => Ask(isBusy);
     public bool HasWork => Ask(hasRetainersReady);
 
-    /// <summary>Stops AutoRetainer from starting anything, or puts it back as it was.</summary>
     public void Hold(bool hold)
     {
         if (hold == holding)
@@ -50,7 +45,6 @@ internal sealed class AutoRetainerLink(IDalamudPluginInterface pluginInterface)
         }
         catch (IpcError)
         {
-            // Not installed or not loaded: nothing to hold.
             holding = false;
         }
     }

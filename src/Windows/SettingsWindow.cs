@@ -25,7 +25,6 @@ internal sealed class SettingsWindow : Window
         var settings = configuration.Settings;
         var changed = false;
 
-        // 1. Undercut mode
         Section("Undercut mode", first: true);
         if (ImGui.RadioButton("Fixed amount", settings.Mode == UndercutMode.FixedAmount))
         {
@@ -60,10 +59,8 @@ internal sealed class SettingsWindow : Window
             }
         }
 
-        // 2. Price protection: everything that leaves an item alone
         Section("Price protection");
 
-        // Very low listings
         var protect = settings.DropProtection;
         if (ImGui.Checkbox("Skip big price drops", ref protect))
         {
@@ -96,7 +93,6 @@ internal sealed class SettingsWindow : Window
         ImGui.Spacing();
         ImGui.Spacing();
 
-        // Very high prices
         var skip = settings.SkipExpensive;
         if (ImGui.Checkbox("Skip expensive items", ref skip))
         {
@@ -115,12 +111,10 @@ internal sealed class SettingsWindow : Window
 
         ImGui.EndDisabled();
 
-        // 3. Which retainers the button goes through
         Section("Retainers");
         ImGui.TextColored(new Vector4(0.7f, 0.7f, 0.7f, 1), "Select the retainers that Auto Undercut should go through.");
         changed |= DrawRetainers(settings);
 
-        // 4. Starting by itself
         Section("Automatic run");
         var autoRun = settings.AutoRun;
         if (ImGui.Checkbox("Run automatically", ref autoRun))
@@ -134,7 +128,6 @@ internal sealed class SettingsWindow : Window
         ImGui.BeginDisabled(!settings.AutoRun);
         ImGui.SetNextItemWidth(220);
         var choice = settings.AutoRunChoice;
-        // The slider moves between fixed times, and shows the time instead of the position.
         if (ImGui.SliderInt("Every", ref choice, 0, UndercutSettings.AutoRunChoices.Count - 1, UndercutSettings.DurationLabel(settings.AutoRunMinutes),
                 ImGuiSliderFlags.AlwaysClamp | ImGuiSliderFlags.NoInput))
         {
@@ -144,11 +137,9 @@ internal sealed class SettingsWindow : Window
 
         ImGui.EndDisabled();
 
-        // 5. Everything else
         Section("Other settings");
         ImGui.SetNextItemWidth(220);
         var delaySteps = settings.DelayMs / UndercutSettings.DelayStepMs;
-        // The slider counts in steps, so it only stops on round values; the label shows milliseconds.
         if (ImGui.SliderInt("Delay between items", ref delaySteps,
                 UndercutSettings.MinDelayMs / UndercutSettings.DelayStepMs, UndercutSettings.MaxDelayMs / UndercutSettings.DelayStepMs,
                 $"{settings.DelayMs} ms", ImGuiSliderFlags.AlwaysClamp | ImGuiSliderFlags.NoInput))
@@ -213,7 +204,6 @@ internal sealed class SettingsWindow : Window
         return changed;
     }
 
-    /// <summary>A title with a rule under it, set apart from what comes before.</summary>
     private static void Section(string title, bool first = false)
     {
         if (!first)
@@ -228,7 +218,6 @@ internal sealed class SettingsWindow : Window
         ImGui.Spacing();
     }
 
-    /// <summary>A "(?)" after the last item: hovering it gives a worked example.</summary>
     private static void DrawDropHelp(int maxDrop, int from)
     {
         ImGui.SameLine();
